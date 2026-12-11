@@ -1,6 +1,6 @@
 data:
   n_samples: 2000
-  seed: 42
+  seed: 7
 
 train:
   test_size: 0.2
