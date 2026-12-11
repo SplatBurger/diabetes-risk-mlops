@@ -11,19 +11,19 @@ stages:
       params.yaml:
         data:
           n_samples: 2000
-          seed: 42
+          seed: 7
     outs:
     - path: data/raw.csv
       hash: md5
-      md5: efd0e83f7ec3b02eca129bfbf129f585
-      size: 70517
+      md5: f1ae9a70143a90589666d0e09996f922
+      size: 70526
   validate:
     cmd: python src/validate.py
     deps:
     - path: data/raw.csv
       hash: md5
-      md5: efd0e83f7ec3b02eca129bfbf129f585
-      size: 70517
+      md5: f1ae9a70143a90589666d0e09996f922
+      size: 70526
     - path: src/validate.py
       hash: md5
       md5: 49bd5e11123fe970e423c4f39eba43a1
@@ -38,8 +38,8 @@ stages:
     deps:
     - path: data/raw.csv
       hash: md5
-      md5: efd0e83f7ec3b02eca129bfbf129f585
-      size: 70517
+      md5: f1ae9a70143a90589666d0e09996f922
+      size: 70526
     - path: data/validation_report.json
       hash: md5
       md5: d73d3be043f5984a751d6a83585697b9
@@ -61,9 +61,9 @@ stages:
     outs:
     - path: models/metrics.json
       hash: md5
-      md5: acc307e2221fe271fac59229851a1292
-      size: 83
+      md5: d168c3b6e0f4382a16a132eee25e064b
+      size: 81
     - path: models/model.joblib
       hash: md5
-      md5: 24998dd2b3c4eb62111030905758d51d
+      md5: 4ad3af023e179a3cf41f3941d5fad602
       size: 2214
