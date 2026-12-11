@@ -1,0 +1,26 @@
+name: Publish image
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build et push
+        run: |
+          IMAGE=ghcr.io/splatburger/diabetes-risk-mlops
+          docker build -t $IMAGE:${{ github.ref_name }} -t $IMAGE:latest .
+          docker push $IMAGE:${{ github.ref_name }}
+          docker push $IMAGE:latest
