@@ -1,0 +1,32 @@
+stages:
+  generate:
+    cmd: python src/generate_data.py
+    deps:
+      - src/generate_data.py
+    params:
+      - data
+    outs:
+      - data/raw.csv
+
+  validate:
+    cmd: python src/validate.py
+    deps:
+      - src/validate.py
+      - data/raw.csv
+    outs:
+      - data/validation_report.json
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/raw.csv
+      - data/validation_report.json
+    params:
+      - train
+      - quality
+    outs:
+      - models/model.joblib
+    metrics:
+      - models/metrics.json:
+          cache: false

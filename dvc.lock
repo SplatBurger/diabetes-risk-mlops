@@ -1,0 +1,69 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: python src/generate_data.py
+    deps:
+    - path: src/generate_data.py
+      hash: md5
+      md5: d6c0e2a2bc80c6684ec4024a494007ca
+      size: 1495
+    params:
+      params.yaml:
+        data:
+          n_samples: 2000
+          seed: 42
+    outs:
+    - path: data/raw.csv
+      hash: md5
+      md5: efd0e83f7ec3b02eca129bfbf129f585
+      size: 70517
+  validate:
+    cmd: python src/validate.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: efd0e83f7ec3b02eca129bfbf129f585
+      size: 70517
+    - path: src/validate.py
+      hash: md5
+      md5: 49bd5e11123fe970e423c4f39eba43a1
+      size: 1500
+    outs:
+    - path: data/validation_report.json
+      hash: md5
+      md5: d73d3be043f5984a751d6a83585697b9
+      size: 48
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: efd0e83f7ec3b02eca129bfbf129f585
+      size: 70517
+    - path: data/validation_report.json
+      hash: md5
+      md5: d73d3be043f5984a751d6a83585697b9
+      size: 48
+    - path: src/train.py
+      hash: md5
+      md5: 92f88a706dc7a1ea1e33c540a5c4db5d
+      size: 2145
+    params:
+      params.yaml:
+        quality:
+          min_recall: 0.7
+          min_accuracy: 0.7
+        train:
+          test_size: 0.2
+          random_state: 42
+          C: 1.0
+          max_iter: 1000
+    outs:
+    - path: models/metrics.json
+      hash: md5
+      md5: acc307e2221fe271fac59229851a1292
+      size: 83
+    - path: models/model.joblib
+      hash: md5
+      md5: d01781bd4ab0fe80030d4e06cca20fb5
+      size: 2214
